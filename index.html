@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Welcome — HELLO WORLD</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg1: #0f172a;
+        --bg2: #0b1220;
+        --card: rgba(255, 255, 255, 0.06);
+        --accent: #7c5cff;
+        --muted: rgba(255, 255, 255, 0.75);
+        --glass: rgba(255, 255, 255, 0.04);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        color: #eef2ff;
+        background: radial-gradient(
+            800px 400px at 10% 10%,
+            rgba(124, 92, 255, 0.12),
+            transparent
+          ),
+          radial-gradient(
+            600px 300px at 90% 90%,
+            rgba(0, 200, 255, 0.06),
+            transparent
+          ),
+          linear-gradient(180deg, var(--bg1), var(--bg2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 960px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: 16px;
+        padding: 36px;
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        display: flex;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .hero {
+        flex: 1;
+      }
+
+      h1 {
+        margin: 0 0 8px 0;
+        font-size: clamp(28px, 5vw, 48px);
+        letter-spacing: -0.02em;
+        line-height: 1.02;
+        color: white;
+      }
+
+      .lead {
+        margin: 0 0 18px 0;
+        color: var(--muted);
+        font-size: 16px;
+        max-width: 60ch;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        border: 0;
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent), #2fb7ff);
+        color: white;
+        box-shadow: 0 6px 18px rgba(124, 92, 255, 0.18);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .aside {
+        width: 240px;
+        min-width: 200px;
+        padding: 18px;
+        border-radius: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        text-align: center;
+      }
+
+      .logo {
+        font-weight: 700;
+        color: var(--accent);
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+
+      .stat {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 6px 0;
+        color: white;
+      }
+
+      .muted-small {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      footer {
+        margin-top: 18px;
+        width: 100%;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 13px;
+      }
+
+      @media (max-width: 800px) {
+        .card {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .aside {
+          width: 100%;
+          order: 2;
+        }
+      }
+
+      /* small animated accent */
+      .accent-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--accent), #2fb7ff);
+        box-shadow: 0 6px 18px rgba(124, 92, 255, 0.25);
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main">
+      <section class="hero" aria-labelledby="title">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+          "
+        >
+          <span class="accent-dot" aria-hidden="true"></span>
+          <div style="color: rgba(255, 255, 255, 0.7); font-weight: 600">
+            Welcome
+          </div>
+        </div>
+
+        <h1 id="title">HELLO WORLD — Clean, responsive landing</h1>
+
+        <p class="lead">
+          A simple, elegant starter page with a modern look: responsive layout,
+          glass card, soft gradients and accessible controls. Use it as a
+          template for demos, portfolios, or small projects.
+        </p>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="showToast()">
+            Get started
+          </button>
+          <button class="btn btn-ghost" onclick="toggleTheme()">
+            Toggle theme
+          </button>
+        </div>
+
+        <footer>
+          Made with care · Try resizing the window to see responsive behavior
+        </footer>
+      </section>
+
+      <aside class="aside" aria-labelledby="aside-title">
+        <div class="logo">Project</div>
+        <div id="aside-title" class="muted-small">Visitors</div>
+        <div class="stat" id="visitors">1,234</div>
+        <div class="muted-small">Active this week</div>
+      </aside>
+    </main>
+
+    <script>
+      function toggleTheme() {
+        const body = document.body;
+        if (body.style.filter === "invert(1) hue-rotate(180deg)") {
+          body.style.filter = "";
+        } else {
+          // playful quick theme inversion for demo
+          body.style.filter = "invert(1) hue-rotate(180deg)";
+        }
+      }
+
+      function showToast() {
+        const t = document.createElement("div");
+        t.textContent = "Welcome — ready to explore!";
+        Object.assign(t.style, {
+          position: "fixed",
+          right: "18px",
+          bottom: "18px",
+          background: "rgba(0,0,0,0.6)",
+          color: "#fff",
+          padding: "10px 14px",
+          borderRadius: "10px",
+          zIndex: 9999,
+          boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
+        });
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2400);
+      }
+    </script>
+  </body>
+</html>
